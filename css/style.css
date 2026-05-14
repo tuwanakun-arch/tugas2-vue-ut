@@ -1,0 +1,177 @@
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:#eef2f7;
+}
+
+/* CONTAINER */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:30px auto;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:#1e3a5f;
+    padding:18px;
+    border-radius:14px;
+    display:flex;
+    gap:30px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    color:#ffd166;
+}
+
+/* TITLE */
+
+h1{
+    color:#1e3a5f;
+    margin-top:35px;
+    margin-bottom:25px;
+    font-size:42px;
+}
+
+/* CARD */
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    margin-bottom:25px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* SEARCH */
+
+.search-box{
+    margin-bottom:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.search-box input{
+    width:350px;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#f1f5f9;
+    font-size:16px;
+    outline:none;
+}
+
+/* TABLE */
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+.table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.table th{
+    background:#1e3a5f;
+    color:white;
+    padding:18px;
+    text-align:left;
+}
+
+.table td{
+    padding:16px;
+    border-bottom:1px solid #eee;
+}
+
+.table tr:hover{
+    background:#f8fafc;
+}
+
+/* STATUS */
+
+.status-aman{
+    background:#dcfce7;
+    color:#15803d;
+    padding:7px 14px;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+.status-tipis{
+    background:#fef3c7;
+    color:#d97706;
+    padding:7px 14px;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+.status-kosong{
+    background:#fee2e2;
+    color:#dc2626;
+    padding:7px 14px;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+/* BUTTON */
+
+button{
+    background:#1e3a5f;
+    color:white;
+    border:none;
+    padding:14px 22px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#16304d;
+}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    margin-top:35px;
+    color:#666;
+    padding-bottom:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    h1{
+        font-size:30px;
+    }
+
+    .search-box{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .search-box input{
+        width:100%;
+    }
+
+}

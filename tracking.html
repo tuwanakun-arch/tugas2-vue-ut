@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Tracking Delivery Order</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+
+</head>
+
+<body>
+
+<div class="container" id="trackingApp">
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <a href="index.html">Home</a>
+        <a href="stok.html">Informasi Stok</a>
+        <a href="tracking.html">Tracking DO</a>
+
+    </div>
+
+    <!-- TITLE -->
+
+    <h1>Tracking Delivery Order</h1>
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            v-model="nomorDO"
+            placeholder="🔍 Masukkan Nomor DO"
+        >
+
+        <button @click="cekDO">
+
+            Cari Tracking
+
+        </button>
+
+    </div>
+
+    <!-- HASIL -->
+
+    <div class="card" v-if="hasil">
+
+        <h2>Informasi Pengiriman</h2>
+
+        <p><b>NIM:</b> {{ hasil.nim }}</p>
+
+        <p><b>Nama:</b> {{ hasil.nama }}</p>
+
+        <p><b>Status:</b> {{ hasil.status }}</p>
+
+        <p><b>Ekspedisi:</b> {{ hasil.ekspedisi }}</p>
+
+        <p><b>Tanggal Kirim:</b> {{ hasil.tanggalKirim }}</p>
+
+        <p><b>Paket:</b> {{ hasil.paket }}</p>
+
+        <p><b>Total Pembayaran:</b> Rp {{ hasil.total }}</p>
+
+        <hr>
+
+        <h3>Riwayat Perjalanan Paket</h3>
+
+        <ul>
+
+            <li v-for="item in hasil.perjalanan">
+
+                {{ item.waktu }} - {{ item.keterangan }}
+
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- DEFAULT -->
+
+    <div class="card" v-else>
+
+        <h3>Tracking Belum Dicari</h3>
+
+        <p>
+
+            Silakan masukkan nomor Delivery Order
+            untuk melihat status pengiriman paket.
+
+        </p>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        © 2026 Veri Kusuma - Universitas Terbuka
+
+    </div>
+
+</div>
+
+<script src="js/dataBahanAjar.js"></script>
+<script src="js/tracking-app.js"></script>
+
+</body>
+</html>

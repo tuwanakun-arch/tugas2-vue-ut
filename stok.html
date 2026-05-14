@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Informasi Stok</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+
+</head>
+
+<body>
+
+<div class="container" id="app">
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <a href="index.html">Home</a>
+        <a href="stok.html">Informasi Stok</a>
+        <a href="tracking.html">Tracking DO</a>
+
+    </div>
+
+    <!-- TITLE -->
+
+    <h1>Informasi Stok Bahan Ajar</h1>
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            v-model="search"
+            placeholder="🔍 Cari Judul Buku"
+        >
+
+    </div>
+
+    <!-- TOTAL DATA -->
+
+    <div class="card">
+
+        <h3>Total Data Buku</h3>
+
+        <p>
+            Jumlah data ditemukan:
+            <b>{{ filteredStok.length }}</b>
+        </p>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-wrapper">
+
+        <table class="table">
+
+            <tr>
+
+                <th>Kode</th>
+                <th>Judul</th>
+                <th>Kategori</th>
+                <th>UPBJJ</th>
+                <th>Qty</th>
+                <th>Status</th>
+
+            </tr>
+
+            <tr v-for="item in filteredStok">
+
+                <td>{{ item.kode }}</td>
+
+                <td>
+
+                    <b>{{ item.judul }}</b>
+
+                </td>
+
+                <td>{{ item.kategori }}</td>
+
+                <td>{{ item.upbjj }}</td>
+
+                <td>{{ item.qty }}</td>
+
+                <td>
+
+                    <span
+                        class="status-kosong"
+                        v-if="item.qty == 0"
+                    >
+                        Kosong
+                    </span>
+
+                    <span
+                        class="status-tipis"
+                        v-else-if="item.qty < item.safety"
+                    >
+                        Menipis
+                    </span>
+
+                    <span
+                        class="status-aman"
+                        v-else
+                    >
+                        Aman
+                    </span>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        © 2026 Veri Kusuma - Universitas Terbuka
+
+    </div>
+
+</div>
+
+<script src="js/dataBahanAjar.js"></script>
+<script src="js/stok-app.js"></script>
+
+</body>
+</html>
